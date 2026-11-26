@@ -1,0 +1,15 @@
+{
+  "eval_loss": 0.6834787726402283,
+  "eval_runtime": 95.2571,
+  "eval_samples_per_second": 2.687,
+  "eval_steps_per_second": 2.687,
+  "eval_rewards/chosen": -0.05575641244649887,
+  "eval_rewards/rejected": -0.07629584521055222,
+  "eval_rewards/accuracies": 0.62109375,
+  "eval_rewards/margins": 0.02053944021463394,
+  "eval_logps/chosen": -180.09877014160156,
+  "eval_logps/rejected": -177.45628356933594,
+  "eval_logits/chosen": -2.1536662578582764,
+  "eval_logits/rejected": -2.0968074798583984,
+  "epoch": 1.0
+}

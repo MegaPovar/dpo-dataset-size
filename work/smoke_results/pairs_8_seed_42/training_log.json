@@ -1,0 +1,27 @@
+[
+  {
+    "train_runtime": 8.0009,
+    "train_samples_per_second": 1.0,
+    "train_steps_per_second": 0.125,
+    "total_flos": 0.0,
+    "train_loss": 0.6931471824645996,
+    "epoch": 1.0,
+    "step": 1
+  },
+  {
+    "eval_loss": 0.6947645545005798,
+    "eval_runtime": 0.7086,
+    "eval_samples_per_second": 5.645,
+    "eval_steps_per_second": 5.645,
+    "eval_rewards/chosen": -0.00601959228515625,
+    "eval_rewards/rejected": -0.002787947654724121,
+    "eval_rewards/accuracies": 0.0,
+    "eval_rewards/margins": -0.0032316443976014853,
+    "eval_logps/chosen": -245.92608642578125,
+    "eval_logps/rejected": -170.08514404296875,
+    "eval_logits/chosen": -2.4416513442993164,
+    "eval_logits/rejected": -2.739766836166382,
+    "epoch": 1.0,
+    "step": 1
+  }
+]

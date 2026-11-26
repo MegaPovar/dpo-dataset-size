@@ -1,0 +1,20 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Keep research scripts and trial results, not local dependencies or QA renders.
+/work/*
+!/work/*.py
+!/work/smoke_results/
+!/work/batch_check/
+!/work/bfloat16_check/
+!/work/float32_trial/

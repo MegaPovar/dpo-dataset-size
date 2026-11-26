@@ -1,0 +1,26 @@
+{
+  "sizes": [
+    16
+  ],
+  "seeds": [
+    42
+  ],
+  "epochs": 1.0,
+  "validation_pairs": 4,
+  "max_length": 384,
+  "max_prompt_length": 128,
+  "output": "work/batch_check",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dataset": "trl-lib/ultrafeedback_binarized",
+  "dataset_revision": "47124cb5778f5d50de1c7676a412828f3ea7c555",
+  "device": "mps",
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.56.2",
+    "trl": "0.23.1",
+    "peft": "0.17.1",
+    "datasets": "4.1.1"
+  },
+  "protocol": "nested subsets; identical validation; independent base initialization; fixed epochs"
+}

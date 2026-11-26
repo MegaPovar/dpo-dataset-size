@@ -1,0 +1,12 @@
+[
+  {
+    "pairs": 16,
+    "seed": 42,
+    "epochs": 1.0,
+    "optimizer_steps": 2,
+    "validation_pairs": 4,
+    "eval_loss": 0.6721386909484863,
+    "preference_accuracy": 0.5,
+    "seconds": 19.685708666977007
+  }
+]

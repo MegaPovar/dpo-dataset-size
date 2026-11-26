@@ -1,0 +1,6 @@
+**/adapter/** linguist-generated=true
+**/data.json linguist-generated=true
+*.safetensors binary
+*.bin binary
+*.pdf binary
+*.zip binary

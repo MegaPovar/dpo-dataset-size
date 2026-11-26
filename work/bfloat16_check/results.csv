@@ -1,0 +1,2 @@
+pairs,seed,epochs,optimizer_steps,validation_pairs,eval_loss,preference_accuracy,seconds
+16,42,1.0,2,4,0.6721386909484863,0.5,19.685708666977007
