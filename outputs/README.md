@@ -87,3 +87,45 @@ Validation DPO loss: меньше лучше. Preference accuracy: доля vali
 - https://huggingface.co/docs/trl/v0.23.1/dpo_trainer
 - https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
 - https://huggingface.co/datasets/trl-lib/ultrafeedback_binarized
+
+## Доработка по замечаниям
+
+Актуальные выводы находятся в `latex_report/report.pdf`, `results_report.md`
+и выполненном `DPO_revision_analysis.ipynb`. Исходный ноутбук и исходные
+результаты сохранены как историческая серия при одной эпохе.
+
+Новый контроль: первые 250 train-пар повторены восемь раз до 2000 строк;
+одна эпоха даёт 2000 предъявлений и 250 полных обновлений. Сравнение — с
+сохранённым вариантом на 2000 уникальных парах при тех же счётчиках.
+Используются те же модель, ревизии, seed, validation и гиперпараметры.
+
+Из корня репозитория после установки `outputs/requirements.txt`:
+
+```bash
+python outputs/audit_selection.py
+python outputs/revision_experiment.py
+```
+
+Первый скрипт строго воспроизводит отбор и сверяет все строки с исходным
+data.json. Второй обучает контроль, если он ещё не завершён, затем сохраняет
+per-pair оценки всех пяти адаптеров и парную статистику. Незавершённое
+обучение продолжается с последнего checkpoint (каждые 50 шагов). Завершённые
+результаты повторно используются. Для нового полного контроля предварительно
+переместите revision_results/ в архив; для пересчёта только per-pair оценок
+удалите соответствующие JSON из per_pair/. `--evaluate-only` пропускает
+обучение и требует сохранённого контрольного адаптера.
+
+В revision_results/: protocol/result.json, конечный адаптер и журнал контроля,
+per_pair/ (log probabilities, margin, loss, бинарный исход), statistics.json,
+selection_audit.json и selection_manifest.json, summary.csv и график.
+Промежуточные checkpoints и evaluation_tmp не публикуются; конечный адаптер
+достаточен для повторной оценки. Пересборка отчёта и графика:
+`python work/build_revision_report.py`; ноутбука —
+`python work/build_revision_notebook.py` (также нужны nbclient и ipykernel).
+
+Основной контраст один: 2000 уникальных минус 250 × 8. Интервалы строятся
+парным percentile bootstrap по 256 validation-запросам, 20000 повторов,
+RNG=2026. Accuracy дополнительно проверяется точным тестом Мак-Немара.
+Остальные контрасты разведочные, без поправки за множественность. Это оценка
+неопределённости validation, а не повторов обучения между seed. Отдельного
+test и человеческой оценки генераций нет.

@@ -40,5 +40,11 @@ notebook.cells = [
                                 "При нескольких seed сравнивайте средние и разброс; один запуск не позволяет сделать уверенный вывод о закономерности. "
                                 "CSV, график, параметры, точные версии модели и датасета, выборка и LoRA-адаптеры сохраняются в папке результатов."),
 ]
+notebook.cells[0].source = (
+    "> Историческая серия при одной эпохе: объём данных и шаги меняются вместе. "
+    "Для контроля при одинаковых обновлениях и парной статистики см. "
+    "[DPO_revision_analysis.ipynb](DPO_revision_analysis.ipynb) и "
+    "[исправленный отчёт](latex_report/report.pdf).\n\n" + notebook.cells[0].source
+)
 nbformat.validate(notebook)
 nbformat.write(notebook, root / "outputs/DPO_dataset_size.ipynb")

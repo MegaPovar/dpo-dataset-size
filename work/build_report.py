@@ -2,6 +2,10 @@ import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
+if (root / "outputs/revision_results/statistics.json").exists():
+    import runpy
+    runpy.run_path(str(root / "work/build_revision_report.py"), run_name="__main__")
+    raise SystemExit(0)
 folder = root / "outputs/local_results"
 rows = sorted(json.loads((folder / "results.json").read_text()), key=lambda x: x["pairs"])
 assert [row["pairs"] for row in rows] == [250, 500, 1000, 2000]

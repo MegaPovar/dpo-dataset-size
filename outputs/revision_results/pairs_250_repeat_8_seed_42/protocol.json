@@ -1,0 +1,13 @@
+{
+  "unique_pairs": 250,
+  "repetitions": 8,
+  "presentations": 2000,
+  "expected_optimizer_steps": 250,
+  "seed": 42,
+  "source_data_sha256": "3ffa989e63bbe8d372df6b35a9d0bf88a454009ebc1512cce343925034bebc3f",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dataset_revision": "47124cb5778f5d50de1c7676a412828f3ea7c555",
+  "comparison": "original pairs_2000_seed_42 (2000 unique, 2000 presentations, 250 updates)",
+  "expansion": "first 250 source train rows concatenated eight times, then Trainer random sampler",
+  "checkpoints": "every 50 updates, save_total_limit=2; no change to optimization"
+}

@@ -1,0 +1,19 @@
+{
+  "verified_exact_replay": true,
+  "inspected": 9338,
+  "accepted": 2256,
+  "rejected_first_failure": {
+    "sequence_over_384_tokens": 2439,
+    "prompt_over_128_tokens": 3464,
+    "score_not_strictly_higher": 1116,
+    "empty_or_identical_answers": 63
+  },
+  "validation": 256,
+  "train": 2000,
+  "source_dataset_revision": "47124cb5778f5d50de1c7676a412828f3ea7c555",
+  "shuffle_seed": 2026,
+  "shuffle_buffer_size": 5000,
+  "split_rule": "first 256 accepted to validation; next 2000 to train",
+  "source_data_sha256": "3ffa989e63bbe8d372df6b35a9d0bf88a454009ebc1512cce343925034bebc3f",
+  "all_inspected_scores_finite": true
+}

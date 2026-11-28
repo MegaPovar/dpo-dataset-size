@@ -10,6 +10,8 @@ __pycache__/
 *.out
 *.toc
 *.synctex.gz
+/outputs/revision_results/**/checkpoint-*/
+/outputs/revision_results/evaluation_tmp/
 
 # Keep research scripts and trial results, not local dependencies or QA renders.
 /work/*

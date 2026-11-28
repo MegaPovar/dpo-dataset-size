@@ -1,0 +1,82 @@
+{
+  "method": "paired percentile bootstrap of per-pair differences, 20000 resamples, rng=2026; exact McNemar via binomtest",
+  "scope": "conditional on fixed seed=42, fixed models and selected validation population; no training-seed uncertainty",
+  "multiplicity": "one primary contrast; other contrasts exploratory, unadjusted",
+  "contrasts": [
+    {
+      "name": "primary_fixed_updates",
+      "direction": "pairs_2000_seed_42 minus pairs_250_repeat_8_seed_42",
+      "correct": {
+        "difference": -0.00390625,
+        "ci95": [
+          -0.046875,
+          0.035253906249991473
+        ]
+      },
+      "loss": {
+        "difference": 0.00040638301288709044,
+        "ci95": [
+          -0.009230629773810506,
+          0.009521663258783515
+        ]
+      },
+      "mcnemar": {
+        "both_correct": 151,
+        "only_a_correct": 15,
+        "only_b_correct": 14,
+        "both_incorrect": 76,
+        "exact_two_sided_p": 1.0
+      }
+    },
+    {
+      "name": "exploratory_original_endpoints",
+      "direction": "pairs_2000_seed_42 minus pairs_250_seed_42",
+      "correct": {
+        "difference": 0.015625,
+        "ci95": [
+          -0.02734375,
+          0.05859375
+        ]
+      },
+      "loss": {
+        "difference": -0.03967214352451265,
+        "ci95": [
+          -0.05516315734712407,
+          -0.02409411217086018
+        ]
+      },
+      "mcnemar": {
+        "both_correct": 146,
+        "only_a_correct": 15,
+        "only_b_correct": 19,
+        "both_incorrect": 76,
+        "exact_two_sided_p": 0.6075913612730801
+      }
+    },
+    {
+      "name": "exploratory_extra_training",
+      "direction": "pairs_250_repeat_8_seed_42 minus pairs_250_seed_42",
+      "correct": {
+        "difference": 0.01953125,
+        "ci95": [
+          -0.01953125,
+          0.05859375
+        ]
+      },
+      "loss": {
+        "difference": -0.04007852653739974,
+        "ci95": [
+          -0.06085883653722703,
+          -0.018856604147004002
+        ]
+      },
+      "mcnemar": {
+        "both_correct": 150,
+        "only_a_correct": 11,
+        "only_b_correct": 16,
+        "both_incorrect": 79,
+        "exact_two_sided_p": 0.44206833839416504
+      }
+    }
+  ]
+}
